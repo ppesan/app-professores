@@ -1,1 +1,504 @@
 
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Simulador de Notas • APP Professores</title>
+
+  <meta name="theme-color" content="#43933C">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #F0F4EE;
+      color: #181617;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #43933C;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      font-weight: 700;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 6px 8px;
+      border-radius: 8px;
+    }
+
+    main {
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 30px 16px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 27px;
+      color: #234820;
+      margin: 0 0 10px;
+    }
+
+    .descricao {
+      text-align: center;
+      color: #555;
+      line-height: 1.5;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    }
+
+    .campo {
+      margin-bottom: 24px;
+    }
+
+    .campo:last-child {
+      margin-bottom: 0;
+    }
+
+    .linha {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .valor {
+      font-size: 25px;
+      font-weight: 700;
+      color: #43933C;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #43933C;
+      cursor: pointer;
+      margin: 8px 0;
+    }
+
+    .escala {
+      display: flex;
+      justify-content: space-between;
+      color: #777;
+      font-size: 12px;
+    }
+
+    .resultado {
+      text-align: center;
+    }
+
+    .titulo-resultado {
+      font-size: 15px;
+      color: #555;
+      font-weight: 600;
+    }
+
+    .nota-grande {
+      font-size: 46px;
+      font-weight: 800;
+      margin: 8px 0;
+      color: #234820;
+    }
+
+    .situacao {
+      padding: 14px;
+      margin-top: 15px;
+      border-radius: 10px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .aprovado {
+      background: #E8F5E9;
+      color: #256029;
+    }
+
+    .exame {
+      background: #FFF3D6;
+      color: #8A5900;
+    }
+
+    .reprovado {
+      background: #FDE8E8;
+      color: #B32626;
+    }
+
+    .nota-exame {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #ddd;
+    }
+
+    h2 {
+      color: #234820;
+      font-size: 20px;
+      margin: 0 0 20px;
+    }
+
+    .formula {
+      text-align: center;
+      color: #777;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 15px;
+    }
+
+    .limpar {
+      width: 100%;
+      background: #43933C;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .limpar:hover {
+      background: #367C30;
+    }
+
+    .rodape {
+      text-align: center;
+      color: #666;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-top: 25px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="./index.html">⬅ Voltar</a>
+    <span>Simulador de Notas</span>
+  </header>
+
+  <main>
+
+    <h1>🎯 Simulador de Notas</h1>
+
+    <p class="descricao">
+      Ajuste as notas dos semestres para simular
+      a média anual e verificar a situação acadêmica.
+    </p>
+
+    <!-- NOTAS DOS SEMESTRES -->
+
+    <section class="card">
+
+      <div class="campo">
+
+        <div class="linha">
+          <label for="semestre1">
+            1º semestre — Peso 40%
+          </label>
+
+          <span id="valor1" class="valor">0,0</span>
+        </div>
+
+        <input
+          type="range"
+          id="semestre1"
+          min="0"
+          max="10"
+          step="0.1"
+          value="0"
+        >
+
+        <div class="escala">
+          <span>0</span>
+          <span>5</span>
+          <span>10</span>
+        </div>
+
+      </div>
+
+      <div class="campo">
+
+        <div class="linha">
+          <label for="semestre2">
+            2º semestre — Peso 60%
+          </label>
+
+          <span id="valor2" class="valor">0,0</span>
+        </div>
+
+        <input
+          type="range"
+          id="semestre2"
+          min="0"
+          max="10"
+          step="0.1"
+          value="0"
+        >
+
+        <div class="escala">
+          <span>0</span>
+          <span>5</span>
+          <span>10</span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- RESULTADO ANUAL -->
+
+    <section class="card resultado" aria-live="polite">
+
+      <div class="titulo-resultado">
+        Média anual
+      </div>
+
+      <div id="mediaAnual" class="nota-grande">
+        0,00
+      </div>
+
+      <div class="formula">
+        (1º semestre × 0,4) + (2º semestre × 0,6)
+      </div>
+
+      <div id="situacao" class="situacao"></div>
+
+      <div id="cardNotaExame" class="nota-exame" hidden>
+
+        <div class="titulo-resultado">
+          Nota necessária no exame
+        </div>
+
+        <div id="notaNecessaria" class="nota-grande">
+          0,0
+        </div>
+
+        <div class="formula">
+          Nota mínima para atingir média final 5,0.
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SIMULAÇÃO DO EXAME -->
+
+    <section id="cardSimulacao" class="card" hidden>
+
+      <h2>📄 Simulação do exame</h2>
+
+      <div class="linha">
+
+        <label for="notaExame">
+          Nota do exame
+        </label>
+
+        <span id="valorExame" class="valor">
+          0,0
+        </span>
+
+      </div>
+
+      <input
+        type="range"
+        id="notaExame"
+        min="0"
+        max="10"
+        step="0.1"
+        value="0"
+      >
+
+      <div class="escala">
+        <span>0</span>
+        <span>5</span>
+        <span>10</span>
+      </div>
+
+      <div class="resultado" aria-live="polite" style="margin-top:25px;">
+
+        <div class="titulo-resultado">
+          Média final após exame
+        </div>
+
+        <div id="mediaFinal" class="nota-grande">
+          0,00
+        </div>
+
+        <div id="situacaoFinal" class="situacao"></div>
+
+        <div class="formula">
+          (Média anual × 0,6) + (Exame × 0,4)
+        </div>
+
+      </div>
+
+    </section>
+
+    <button id="limpar" class="limpar">
+      🔄 Limpar simulação
+    </button>
+
+    <div class="rodape">
+      APP Professores — IFFar-SAN<br>
+      Programa de Permanência e Êxito
+    </div>
+
+  </main>
+
+  <script>
+    const semestre1 = document.getElementById("semestre1");
+    const semestre2 = document.getElementById("semestre2");
+    const notaExame = document.getElementById("notaExame");
+
+    const valor1 = document.getElementById("valor1");
+    const valor2 = document.getElementById("valor2");
+    const valorExame = document.getElementById("valorExame");
+
+    const mediaAnual = document.getElementById("mediaAnual");
+    const mediaFinal = document.getElementById("mediaFinal");
+
+    const situacao = document.getElementById("situacao");
+    const situacaoFinal = document.getElementById("situacaoFinal");
+
+    const notaNecessaria = document.getElementById("notaNecessaria");
+    const cardNotaExame = document.getElementById("cardNotaExame");
+    const cardSimulacao = document.getElementById("cardSimulacao");
+
+    function formatar(numero, casas = 1) {
+      return numero.toFixed(casas).replace(".", ",");
+    }
+
+    function atualizar() {
+
+      const s1 = Number(semestre1.value);
+      const s2 = Number(semestre2.value);
+      const exame = Number(notaExame.value);
+
+      valor1.textContent = formatar(s1);
+      valor2.textContent = formatar(s2);
+      valorExame.textContent = formatar(exame);
+
+      // Média anual: 40% + 60%
+      const anual = Math.round(
+        (s1 * 0.4 + s2 * 0.6) * 100
+      ) / 100;
+
+      mediaAnual.textContent = formatar(anual, 2);
+
+      // Nota mínima necessária no exame
+      const exameMinimo = (5 - anual * 0.6) / 0.4;
+
+      // Arredondamento para cima, com uma casa decimal
+      const exameArredondado = Math.max(
+        0,
+        Math.ceil(exameMinimo * 10 - 0.000001) / 10
+      );
+
+      // Aprovação direta
+      if (anual >= 7) {
+
+        situacao.className = "situacao aprovado";
+        situacao.textContent = "✅ Aprovado por média";
+
+        cardNotaExame.hidden = true;
+        cardSimulacao.hidden = true;
+
+      // Necessidade de exame
+      } else if (exameArredondado <= 10) {
+
+        situacao.className = "situacao exame";
+        situacao.textContent = "⚠️ Deverá realizar exame";
+
+        notaNecessaria.textContent =
+          formatar(exameArredondado);
+
+        cardNotaExame.hidden = false;
+        cardSimulacao.hidden = false;
+
+      // Impossibilidade matemática de aprovação
+      } else {
+
+        situacao.className = "situacao reprovado";
+
+        situacao.textContent =
+          "❌ Não é possível atingir a média final 5,0, mesmo com nota 10 no exame.";
+
+        cardNotaExame.hidden = true;
+        cardSimulacao.hidden = true;
+
+      }
+
+      // Média final após exame: 60% + 40%
+      const final = anual * 0.6 + exame * 0.4;
+
+      mediaFinal.textContent = formatar(final, 2);
+
+      if (final >= 5 - 0.000001) {
+
+        situacaoFinal.className = "situacao aprovado";
+
+        situacaoFinal.textContent =
+          "✅ Aprovado após exame";
+
+      } else {
+
+        situacaoFinal.className = "situacao reprovado";
+
+        situacaoFinal.textContent =
+          "❌ Reprovado";
+
+      }
+    }
+
+    semestre1.addEventListener("input", atualizar);
+    semestre2.addEventListener("input", atualizar);
+    notaExame.addEventListener("input", atualizar);
+
+    document.getElementById("limpar")
+      .addEventListener("click", function () {
+
+        semestre1.value = 0;
+        semestre2.value = 0;
+        notaExame.value = 0;
+
+        atualizar();
+
+      });
+
+    atualizar();
+  </script>
+
+</body>
+</html>
