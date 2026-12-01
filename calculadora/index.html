@@ -1,88 +1,147 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Calculadora de Notas • aluno.san</title>
-</head>
+  <title>Calculadora de Notas • APP Professores</title>
 
-<body style="margin:0;">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-  <!-- Barra superior com voltar -->
-  <header style="
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: #43933C;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
-    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-    font-weight: 700;
-  ">
-    <a href="/" style="
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #F0F4EE;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #43933C;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      font-weight: 700;
+    }
+
+    header a {
       color: #ffffff;
       text-decoration: none;
       font-size: 14px;
       padding: 6px 8px;
       border-radius: 8px;
-    ">⬅ Início</a>
+    }
 
-    <span style="font-size:15px; opacity:0.95;">
-      Calculadora
-    </span>
+    header span {
+      font-size: 15px;
+      opacity: 0.95;
+    }
+
+    main {
+      text-align: center;
+      padding: 60px 16px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      color: #181617;
+    }
+
+    .descricao {
+      margin: 0 0 26px;
+      color: #555;
+    }
+
+    .botoes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .botao {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #43933C;
+      color: #ffffff;
+      padding: 16px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      min-width: 245px;
+      transition: background-color 0.2s;
+    }
+
+    .botao:hover {
+      background-color: #367C30;
+    }
+
+    .dica {
+      margin-top: 26px;
+      color: #555;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .botoes {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .botao {
+        width: 100%;
+        max-width: 320px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="/">⬅ Início</a>
+    <span>Calculadora</span>
   </header>
 
-  <!-- Conteúdo -->
-  <div style="text-align:center; padding:60px 16px; background-color:#F0F4EE; min-height:100vh;">
-    <h1 style="margin:0 0 10px 0; color:#181617;">
-      📝 Calculadora de Notas
-    </h1>
+  <main>
 
-    <p style="margin:0 0 26px 0; color:#555;">
+    <h1>📝 Calculadora de Notas</h1>
+
+    <p class="descricao">
       Escolha o tipo de cálculo que você precisa:
     </p>
 
-    <!-- Botão 1: Notas Parciais -->
-    <a href="./parciais.html"
-       style="
-         display:inline-block;
-         background-color:#43933C;
-         color:#fff;
-         padding:16px 36px;
-         border-radius:10px;
-         text-decoration:none;
-         font-size:18px;
-         font-weight:600;
-         box-shadow:0 4px 10px rgba(0,0,0,0.15);
-         margin:10px;
-       ">
-      📈 Notas Parciais
-    </a>
+    <div class="botoes">
 
-    <!-- Botão 2: Exame -->
-    <a href="./exame.html"
-       style="
-         display:inline-block;
-         background-color:#43933C;
-         color:#fff;
-         padding:16px 36px;
-         border-radius:10px;
-         text-decoration:none;
-         font-size:18px;
-         font-weight:600;
-         box-shadow:0 4px 10px rgba(0,0,0,0.15);
-         margin:10px;
-       ">
-      📄 Nota de Exame
-    </a>
+      <!-- Botão 1: Simulador de Notas -->
+      <a href="./simulador.html" class="botao">
+        🎯 Simulador de Notas
+      </a>
 
-    <p style="margin-top:26px; color:#555; font-size:13px;">
-      Dica: se algo parecer desatualizado, feche e reabra o app.
+      <!-- Botão 2: Notas Parciais -->
+      <a href="./parciais.html" class="botao">
+        📈 Notas Parciais
+      </a>
+
+    </div>
+
+    <p class="dica">
+      Dica: se algo parecer desatualizado,
+      feche e reabra o app.
     </p>
-  </div>
+
+  </main>
 
 </body>
 </html>
