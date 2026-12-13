@@ -1,3 +1,4 @@
+
 const ITENS_URL =
   "https://docs.google.com/spreadsheets/d/e/2PACX-1vRRySizVgSy5bni7oMRC0iuCzZG0oFuy0F9po0E2SbJPu734PWpD_V_LsXl-pPs4bR_2ySGKxuc6wKR/pub?output=csv";
 
@@ -205,6 +206,58 @@ function mostrarCards(itens) {
   }).join("");
 }
 
+// ==========================================
+// NOVA FUNÇÃO: BOTÃO DE LINK DOS AVISOS
+// ==========================================
+
+function criarBotaoLink(aviso) {
+  const link = (aviso.link || "").trim();
+
+  if (!link) return null;
+
+  let url;
+
+  try {
+    url = new URL(link);
+
+    if (!["http:", "https:"].includes(url.protocol)) {
+      return null;
+    }
+  } catch {
+    return null;
+  }
+
+  const botao = document.createElement("a");
+
+  botao.href = url.href;
+  botao.target = "_blank";
+  botao.rel = "noopener noreferrer";
+  botao.textContent = "🔗 Acessar link";
+
+  Object.assign(botao.style, {
+    display: "inline-block",
+    marginTop: "10px",
+    padding: "10px 18px",
+    backgroundColor: "#006633",
+    color: "#ffffff",
+    textDecoration: "none",
+    borderRadius: "8px",
+    fontSize: "14px",
+    fontWeight: "600",
+    lineHeight: "1.5",
+    textAlign: "center",
+    cursor: "pointer",
+    maxWidth: "100%",
+    boxSizing: "border-box"
+  });
+
+  return botao;
+}
+
+// ==========================================
+// CARREGAMENTO DOS AVISOS
+// ==========================================
+
 async function carregarAvisos() {
   try {
     const resposta = await fetch(AVISOS_URL + "&t=" + new Date().getTime());
@@ -231,19 +284,43 @@ async function carregarAvisos() {
   }
 }
 
-function mostrarAvisosFixos(avisos) {
-  if (!avisos.length) {
-    areaAvisos.innerHTML = "";
-    return;
-  }
+// ==========================================
+// AVISOS FIXOS COM SUPORTE A LINKS
+// ==========================================
 
-  areaAvisos.innerHTML = avisos.map(aviso => `
-    <div class="aviso-fixo">
-      <h3>${aviso.titulo || "Aviso"}</h3>
-      <p>${aviso.mensagem || ""}</p>
-    </div>
-  `).join("");
+function mostrarAvisosFixos(avisos) {
+  if (!areaAvisos) return;
+
+  areaAvisos.innerHTML = "";
+
+  if (!avisos.length) return;
+
+  avisos.forEach(aviso => {
+    const div = document.createElement("div");
+    div.className = "aviso-fixo";
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = aviso.titulo || "Aviso";
+
+    const mensagem = document.createElement("p");
+    mensagem.textContent = aviso.mensagem || "";
+
+    div.appendChild(titulo);
+    div.appendChild(mensagem);
+
+    const botaoLink = criarBotaoLink(aviso);
+
+    if (botaoLink) {
+      div.appendChild(botaoLink);
+    }
+
+    areaAvisos.appendChild(div);
+  });
 }
+
+// ==========================================
+// POPUPS COM SUPORTE A LINKS
+// ==========================================
 
 function mostrarPopupUmaVez(avisos) {
   if (!avisos.length || !popupAviso) return;
@@ -257,6 +334,14 @@ function mostrarPopupUmaVez(avisos) {
 
   popupTitulo.textContent = aviso.titulo || "Aviso";
   popupMensagem.textContent = aviso.mensagem || "";
+
+  const botaoLink = criarBotaoLink(aviso);
+
+  if (botaoLink) {
+    popupMensagem.appendChild(document.createElement("br"));
+    popupMensagem.appendChild(botaoLink);
+  }
+
   popupAviso.hidden = false;
 
   btnFecharPopup.onclick = () => {
@@ -265,6 +350,10 @@ function mostrarPopupUmaVez(avisos) {
     popupAviso.hidden = true;
   };
 }
+
+// ==========================================
+// INICIALIZAÇÃO DO APLICATIVO
+// ==========================================
 
 configurarBotaoInstalar();
 configurarBotaoAtualizar();
